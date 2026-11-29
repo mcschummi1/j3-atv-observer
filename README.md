@@ -26,8 +26,9 @@ turns silence into "engine off / RPM 0", and the ride itself was only written to
 * **CFMoto CF500-A Forest (2010)** joins ATV / Motocross / Daelim / App-Test as a 5th vehicle
   (Config screen gets a 5th yellow button). Default profile from the real bike: 19.0 L tank,
   105 °C critical coolant temp, `YTX20L-BS (12V 18Ah)` battery, 6.0 L/100 km fuel baseline,
-  7500/8500 rpm rev-limit warning band, 4 gears / centrifugal clutch in the AI engine and
-  Test-Track specs.
+  7500/8500 rpm rev-limit warning band. Drivetrain model matches the real
+  bike (wet auto-centrifugal clutch, CVT L/H/N/R): the AI engine gets the centrifugal-clutch CVT
+  branch and Test-Track shows `CVT Auto (L/H/N/R) | Auto-Centrifugal`.
 * **Galaxy S24 (Exynos 2400)** is now detected natively (models `SM-S92x`) as a flagship tier
   alongside the existing S22 profile (large 8192-sample audio buffer, max-precision Vulkan path).
 * All other devices keep working through the existing profiles (J3, A71 rooted, S22, Razr 40) and

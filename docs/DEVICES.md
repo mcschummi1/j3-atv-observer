@@ -22,8 +22,8 @@ on each class of device, derived from the Android API level and capabilities, no
 The Config screen offers ATV / Motocross / Daelim / CFMoto CF500-A Forest (2010) / App-Test.
 Per-vehicle defaults (tank litres, critical temperature, battery, fuel baseline, rev-limit band,
 gear/clutch model in the AI engine) live in `AppConfigManager` and `FuelEstimator`; the CFMoto
-profile carries 19.0 L, 105 °C, `YTX20L-BS (12V 18Ah)`, 6.0 L/100 km, 7500/8500 rpm, 4 gears
-/ centrifugal clutch.
+profile carries 19.0 L, 105 °C, `YTX20L-BS (12V 18Ah)`, 6.0 L/100 km, 7500/8500 rpm
+and the wet auto-centrifugal CVT drivetrain model (L/H/N/R) in the AI engine and Test-Track.
 
 ## Audio capability detection
 * Sample rate: first of 22050 (original), 16000, 44100, 48000, 11025, 8000 for which
