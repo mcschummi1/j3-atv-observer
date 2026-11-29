@@ -11,7 +11,9 @@
 #   VERSION_CODE     versionCode to stamp (default 17)
 #   VERSION_NAME     versionName to stamp (default 1.2.0-Mk1-multidevice)
 #   KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
-#                    signing key; if KEYSTORE_FILE is unset a throw-away debug key is generated
+#                    signing key; if KEYSTORE_FILE is unset a DEDICATED local key in .keystore/
+#                    is created once and reused for every later local build (so local builds
+#                    update over each other; make_signing_key.sh creates the CI release key)
 #   OUT_DIR          output directory (default ./out)
 #   PACKAGE_SUFFIX   OPTIONAL diagnostic variant, default empty = the normal build (output unchanged).
 #                    E.g. PACKAGE_SUFFIX=.diag builds a side-by-side copy with application id
@@ -139,10 +141,27 @@ echo "[5/6] zipalign"
 
 echo "[6/6] apksigner"
 if [ -z "${KEYSTORE_FILE:-}" ]; then
-  KEYSTORE_FILE="$BUILD/throwaway-debug.jks"; KEYSTORE_PASSWORD=android; KEY_ALIAS=debug; KEY_PASSWORD=android
-  keytool -genkeypair -keystore "$KEYSTORE_FILE" -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
-    -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 365 -dname "CN=throwaway debug" >/dev/null 2>&1
-  echo "      WARNING: no KEYSTORE_FILE given - signed with a throw-away key (cannot update over other builds)"
+  # Dedicated local key: created once, reused by every later local build (in-place updates work).
+  KEYSTORE_FILE="$ROOT/.keystore/j3atv-local.p12"; KEYSTORE_PASSWORD="${KEYSTORE_PASSWORD:-j3atv-local}"; KEY_ALIAS=j3atv-local; KEY_PASSWORD="$KEYSTORE_PASSWORD"
+  if [ ! -s "$KEYSTORE_FILE" ]; then
+    mkdir -p "$ROOT/.keystore"
+    if command -v keytool >/dev/null 2>&1; then
+      keytool -genkeypair -keystore "$KEYSTORE_FILE" -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" \
+        -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10950 -dname "CN=J3 ATV Observer local" >/dev/null 2>&1
+    else
+      _ktmp="$(mktemp -d)"
+      openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 10950 -subj "/CN=J3 ATV Observer local" \
+        -keyout "$_ktmp/key.pem" -out "$_ktmp/cert.pem" 2>/dev/null
+      openssl pkcs12 -export -name "$KEY_ALIAS" -inkey "$_ktmp/key.pem" -in "$_ktmp/cert.pem" \
+        -out "$KEYSTORE_FILE" -passout "pass:$KEYSTORE_PASSWORD"
+      rm -rf "$_ktmp"
+    fi
+    echo "      [key] created dedicated local signing key $KEYSTORE_FILE (reused by every later local build)"
+  else
+    echo "      [key] using dedicated local signing key $KEYSTORE_FILE"
+  fi
+  # CI-signed builds use the release key from secrets and have a different certificate:
+  # a local build can only update over other LOCAL builds, never over a CI one (and vice versa).
 fi
 export KEYSTORE_PASSWORD KEY_PASSWORD
 OUT_APK="$OUT_DIR/j3-atv-observer-${VERSION_NAME}.apk"

@@ -38,9 +38,22 @@ turns silence into "engine off / RPM 0", and the ride itself was only written to
 
 ## Building
 ```bash
-./scripts/build.sh                      # throw-away key, output in ./out
+./scripts/build.sh                      # dedicated local key (auto-created in .keystore/), output in ./out
 KEYSTORE_FILE=... KEYSTORE_PASSWORD=... KEY_ALIAS=... KEY_PASSWORD=... ./scripts/build.sh
 ```
+
+### Signing keys (dedicated)
+Every published APK must carry the same signing certificate, or Android refuses the
+update-over-install. Two dedicated keys exist:
+* **CI release key** – `SIGNING_KEYSTORE_BASE64` + `SIGNING_KEYSTORE_PASSWORD` / `SIGNING_KEY_ALIAS`
+  / `SIGNING_KEY_PASSWORD` repository secrets, used by the pre-release workflow. Generate (or
+  replace) it with `./scripts/make_signing_key.sh` – it prints the exact `gh secret set` commands.
+  Changing it invalidates every installed build (uninstall before the first install of a
+  differently-signed build).
+* **Local build key** – if `KEYSTORE_FILE` is unset, `build.sh` keeps a dedicated key in
+  gitignored `.keystore/j3atv-local.p12` and reuses it for every local build, so local builds
+  update over each other instead of needing an uninstall each time. Local and CI builds have
+  different certificates and cannot update over each other.
 Pipeline: `apktool d` → `patch -p1 < patches/*.patch` → compile `src/java` (against
 `src/stubs` + android.jar) with javac/d8 → baksmali into `smali_classes17` → `apktool b` →
 `zipalign -p 4` → `apksigner` → `tools/verify_refs.py` static link check.
