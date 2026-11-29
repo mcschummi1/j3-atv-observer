@@ -3,4 +3,4 @@
 # v1.2.0-Mk1-multidevice-ci.<run>). Update the line below with each version you
 # want to ship. Ordinary pushes to main never trigger a release.
 
-release: v1.2.0-Mk1-multidevice
+release: v1.2.0-Mk1-multidevice (build 2)
