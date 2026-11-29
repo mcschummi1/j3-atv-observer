@@ -96,8 +96,10 @@ DSP engine gate and a hand-weighted (not trained) event classifier reject transi
 Details, test output and what a real TFLite implementation would need: [`docs/AI_FILTERING.md`](docs/AI_FILTERING.md).
 
 ## CI: manual pre-release workflow
-[`.github/workflows/prerelease.yml`](.github/workflows/prerelease.yml) – trigger only via
-**Actions → "Pre-release APK (manual)" → Run workflow** (`workflow_dispatch`). It checks out the
+[`.github/workflows/prerelease.yml`](.github/workflows/prerelease.yml) – trigger via
+**Actions → "Pre-release APK (manual)" → Run workflow** (`workflow_dispatch`) or, when manual
+dispatch is not available (e.g. automation with app tokens), by committing/merging a change to
+`release-request.txt` on `main` (the workflow also triggers on pushes touching that one file). It checks out the
 repo, runs `scripts/build.sh` (tests → decode → patch → helpers → build → zipalign → sign), signs
 with the universal key from secrets, and publishes a GitHub **pre-release** `v1.2.0-Mk1-multidevice-ci.<run>`
 with the APK and its SHA-256. `versionCode = 100 + run number` (the owner-pinned `v1.1.7` release has

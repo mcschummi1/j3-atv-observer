@@ -14,6 +14,12 @@ on:
         required: false
         default: ""
         type: string
+  # Release-on-push: merging/committing a change to release-request.txt on main fires a
+  # normal-build pre-release (for when workflow_dispatch is unavailable, e.g. app-token
+  # sessions). Every other push to main builds nothing.
+  push:
+    branches: [main]
+    paths: ["release-request.txt"]
 
 permissions:
   contents: write
