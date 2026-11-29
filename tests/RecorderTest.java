@@ -36,11 +36,16 @@ public class RecorderTest {
         check("DAELIM kept", RideRecord.normalizeVehicle("DAELIM").equals("DAELIM"));
         check("MOTOCROSS kept", RideRecord.normalizeVehicle("MOTOCROSS").equals("MOTOCROSS"));
         check("APP_TEST kept", RideRecord.normalizeVehicle("APP_TEST").equals("APP_TEST"));
+        check("CFMOTO_500A kept (v1.2.0 vehicle)", RideRecord.normalizeVehicle("CFMOTO_500A").equals("CFMOTO_500A"));
+        check("cfmoto_500a case-normalised -> CFMOTO_500A", RideRecord.normalizeVehicle("cfmoto_500a").equals("CFMOTO_500A"));
         check("null -> ATV (original default)", RideRecord.normalizeVehicle(null).equals("ATV"));
         check("garbage -> ATV (original default)", RideRecord.normalizeVehicle("TRACTOR").equals("ATV"));
 
         // 2) header carries the profile active at ride start and stays a v1 header
         String h = RideRecord.journalHeader("POCKET", "DAELIM", 0x88, 28, "samsung/SM-J330F");
+        check("cfmoto header carries vehicle=CFMOTO_500A",
+                "CFMOTO_500A".equals(RideRecord.headerToken(
+                        RideRecord.journalHeader("POCKET", "CFMOTO_500A", 0x88, 28, "samsung/SM-S928B"), "vehicle")));
         check("header is still #J3ATV-JOURNAL v1", h.startsWith("#J3ATV-JOURNAL v1 mode=POCKET "));
         check("header has vehicle=DAELIM", "DAELIM".equals(RideRecord.headerToken(h, "vehicle")));
         check("header keeps fgsTypes token", "0x88".equals(RideRecord.headerToken(h, "fgsTypes")));
@@ -84,6 +89,8 @@ public class RecorderTest {
         for (int i = 0; i < 6; i++) { live.addTime(1000L * i); live.addValues(45.1, 24.3, 10, 0.01 * i); }
         check("live MOTOCROSS session row vehicleType=MOTOCROSS",
                 "MOTOCROSS".equals(RideRecord.rideRow("TRIP", "MOTOCROSS", live, "Pocket journal").get("vehicleType")));
+        check("live CFMOTO_500A session row vehicleType=CFMOTO_500A",
+                "CFMOTO_500A".equals(RideRecord.rideRow("TRIP", "cfmoto_500a", live, "Pocket journal").get("vehicleType")));
 
         System.out.println(fails == 0 ? "ALL TESTS PASSED" : fails + " FAILURE(S)");
         System.exit(fails == 0 ? 0 : 1);

@@ -21,7 +21,7 @@ public final class RideRecord {
 
     public static final String PREFS = "cgs_atv_config";
     public static final String KEY_ACTIVE_VEHICLE = "active_vehicle";
-    public static final String[] VEHICLES = {"ATV", "MOTOCROSS", "DAELIM", "APP_TEST"};
+    public static final String[] VEHICLES = {"ATV", "MOTOCROSS", "DAELIM", "APP_TEST", "CFMOTO_500A"};
 
     /** Stored in ride_logs.weatherCondition (TEXT NOT NULL) when no weather was entered/detected. */
     public static final String WEATHER_UNKNOWN = "Unknown";

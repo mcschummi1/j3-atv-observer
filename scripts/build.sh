@@ -9,7 +9,7 @@
 # Environment:
 #   TOOLS_DIR        where apktool.jar / build-tools / android.jar live or get downloaded (default: ./.tools)
 #   VERSION_CODE     versionCode to stamp (default 17)
-#   VERSION_NAME     versionName to stamp (default 1.1.7-Mk1-pocketfix)
+#   VERSION_NAME     versionName to stamp (default 1.2.0-Mk1-multidevice)
 #   KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
 #                    signing key; if KEYSTORE_FILE is unset a throw-away debug key is generated
 #   OUT_DIR          output directory (default ./out)
@@ -26,7 +26,7 @@ TOOLS_DIR="${TOOLS_DIR:-$ROOT/.tools}"
 OUT_DIR="${OUT_DIR:-$ROOT/out}"
 BUILD="$ROOT/build"
 VERSION_CODE="${VERSION_CODE:-17}"
-VERSION_NAME="${VERSION_NAME:-1.1.7-Mk1-pocketfix}"
+VERSION_NAME="${VERSION_NAME:-1.2.0-Mk1-multidevice}"
 ORIG_PACKAGE="com.cgs.atvobserver"
 PACKAGE_SUFFIX="${PACKAGE_SUFFIX:-}"
 if [ -n "$PACKAGE_SUFFIX" ]; then

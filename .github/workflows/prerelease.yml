@@ -57,9 +57,9 @@ jobs:
           if [ -n "$PACKAGE_SUFFIX" ]; then
             # DIAG: the tag/file name must not look like a normal "-ci.<run>" release (the in-app updater of
             # the normal app derives a versionCode from such tags) and must differ from every normal build.
-            echo "name=1.1.7-Mk1-pocketfix-ci.${GITHUB_RUN_NUMBER}-diag" >> "$GITHUB_OUTPUT"
+            echo "name=1.2.0-Mk1-multidevice-ci.${GITHUB_RUN_NUMBER}-diag" >> "$GITHUB_OUTPUT"
           else
-            echo "name=1.1.7-Mk1-pocketfix-ci.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "name=1.2.0-Mk1-multidevice-ci.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Restore universal signing key from secrets
