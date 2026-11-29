@@ -1,0 +1,949 @@
+diff -ruN -x build -x dist snap_step2/smali_classes10/com/cgs/atvobserver/data/model/VehicleType.smali patched/smali_classes10/com/cgs/atvobserver/data/model/VehicleType.smali
+--- snap_step2/smali_classes10/com/cgs/atvobserver/data/model/VehicleType.smali	2026-11-29 12:34:34.736929393 +0000
++++ patched/smali_classes10/com/cgs/atvobserver/data/model/VehicleType.smali	2026-11-29 12:38:46.555928467 +0000
+@@ -51,6 +51,8 @@
+ 
+ .field public static final enum ATV:Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
++.field public static final enum CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
+ .field public static final enum DAELIM:Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
+ .field public static final enum MOTOCROSS:Lcom/cgs/atvobserver/data/model/VehicleType;
+@@ -64,8 +66,7 @@
+ 
+ # direct methods
+ .method private static final synthetic $values()[Lcom/cgs/atvobserver/data/model/VehicleType;
+-    .locals 4
+-
++    .locals 5
+     sget-object v0, Lcom/cgs/atvobserver/data/model/VehicleType;->ATV:Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
+     sget-object v1, Lcom/cgs/atvobserver/data/model/VehicleType;->MOTOCROSS:Lcom/cgs/atvobserver/data/model/VehicleType;
+@@ -74,7 +75,9 @@
+ 
+     sget-object v3, Lcom/cgs/atvobserver/data/model/VehicleType;->APP_TEST:Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
+-    filled-new-array {v0, v1, v2, v3}, [Lcom/cgs/atvobserver/data/model/VehicleType;
++    sget-object v4, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
+     move-result-object v0
+ 
+@@ -138,6 +141,21 @@
+ 
+     sput-object v0, Lcom/cgs/atvobserver/data/model/VehicleType;->APP_TEST:Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
++    .line 8
++    new-instance v0, Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    const-string v1, "CFMoto CF500-A Forest (2010)"
++
++    const-string v2, "CFMOTO"
++
++    const-string v3, "CFMOTO_500A"
++
++    const/4 v4, 0x4
++
++    invoke-direct {v0, v3, v4, v1, v2}, Lcom/cgs/atvobserver/data/model/VehicleType;-><init>(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
++
++    sput-object v0, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
+     invoke-static {}, Lcom/cgs/atvobserver/data/model/VehicleType;->$values()[Lcom/cgs/atvobserver/data/model/VehicleType;
+ 
+     move-result-object v0
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1.smali	1970-01-01 00:00:00.000000000 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1.smali	2026-11-29 12:40:56.390927998 +0000
+@@ -0,0 +1,229 @@
++.class final Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++.super Lkotlin/jvm/internal/Lambda;
++.source "ConfigScreen.kt"
++
++# interfaces
++.implements Lkotlin/jvm/functions/Function3;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingClass;
++    value = Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt;
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x18
++    name = null
++.end annotation
++
++.annotation system Ldalvik/annotation/Signature;
++    value = {
++        "Lkotlin/jvm/internal/Lambda;",
++        "Lkotlin/jvm/functions/Function3<",
++        "Landroidx/compose/foundation/layout/RowScope;",
++        "Landroidx/compose/runtime/Composer;",
++        "Ljava/lang/Integer;",
++        "Lkotlin/Unit;",
++        ">;"
++    }
++.end annotation
++
++.annotation runtime Lkotlin/Metadata;
++    d1 = {
++        "\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u000b\u00a2\u0006\u0004\u0008\u0003\u0010\u0004"
++    }
++    d2 = {
++        "<anonymous>",
++        "",
++        "Landroidx/compose/foundation/layout/RowScope;",
++        "invoke",
++        "(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)V"
++    }
++    k = 0x3
++    mv = {
++        0x1,
++        0x9,
++        0x0
++    }
++    xi = 0x30
++.end annotation
++
++
++# static fields
++.field public static final INSTANCE:Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .locals 1
++
++    new-instance v0, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++
++    invoke-direct {v0}, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;-><init>()V
++
++    sput-object v0, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;->INSTANCE:Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++
++    return-void
++.end method
++
++.method constructor <init>()V
++    .locals 1
++
++    const/4 v0, 0x3
++
++    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++    .locals 3
++    .param p1, "p1"    # Ljava/lang/Object;
++    .param p2, "p2"    # Ljava/lang/Object;
++    .param p3, "p3"    # Ljava/lang/Object;
++
++    .line 100
++    move-object v0, p1
++
++    check-cast v0, Landroidx/compose/foundation/layout/RowScope;
++
++    move-object v1, p2
++
++    check-cast v1, Landroidx/compose/runtime/Composer;
++
++    move-object v2, p3
++
++    check-cast v2, Ljava/lang/Number;
++
++    invoke-virtual {v2}, Ljava/lang/Number;->intValue()I
++
++    move-result v2
++
++    invoke-virtual {p0, v0, v1, v2}, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;->invoke(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)V
++
++    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
++
++    return-object v0
++.end method
++
++.method public final invoke(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/runtime/Composer;I)V
++    .locals 28
++    .param p1, "$this$Button"    # Landroidx/compose/foundation/layout/RowScope;
++    .param p2, "$composer"    # Landroidx/compose/runtime/Composer;
++    .param p3, "$changed"    # I
++
++    move/from16 v0, p3
++
++    const-string v1, "$this$Button"
++
++    move-object/from16 v2, p1
++
++    invoke-static {v2, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
++
++    const-string v1, "C99@5071L33:ConfigScreen.kt#xkugs2"
++
++    move-object/from16 v15, p2
++
++    invoke-static {v15, v1}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
++
++    .line 100
++    and-int/lit8 v1, v0, 0x51
++
++    const/16 v3, 0x10
++
++    if-ne v1, v3, :cond_1
++
++    invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->getSkipping()Z
++
++    move-result v1
++
++    if-nez v1, :cond_0
++
++    goto :goto_0
++
++    :cond_0
++    invoke-interface/range {p2 .. p2}, Landroidx/compose/runtime/Composer;->skipToGroupEnd()V
++
++    goto :goto_1
++
++    :cond_1
++    :goto_0
++    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_2
++
++    const/4 v1, -0x1
++
++    const-string v3, "com.cgs.atvobserver.ui.screens.ComposableSingletons$ConfigScreenKt.lambda-15.<anonymous> (ConfigScreen.kt:99)"
++
++    const v4, 0x42cfc18a
++
++    invoke-static {v4, v0, v1, v3}, Landroidx/compose/runtime/ComposerKt;->traceEventStart(IIILjava/lang/String;)V
++
++    :cond_2
++    const/16 v1, 0xb
++
++    invoke-static {v1}, Landroidx/compose/ui/unit/TextUnitKt;->getSp(I)J
++
++    move-result-wide v7
++
++    const/16 v26, 0x0
++
++    const v27, 0x1fff6
++
++    const-string v3, "CFMOTO 500A"
++
++    const/4 v4, 0x0
++
++    const-wide/16 v5, 0x0
++
++    const/4 v9, 0x0
++
++    const/4 v10, 0x0
++
++    const/4 v11, 0x0
++
++    const-wide/16 v12, 0x0
++
++    const/4 v14, 0x0
++
++    const/4 v1, 0x0
++
++    move-object v15, v1
++
++    const-wide/16 v16, 0x0
++
++    const/16 v18, 0x0
++
++    const/16 v19, 0x0
++
++    const/16 v20, 0x0
++
++    const/16 v21, 0x0
++
++    const/16 v22, 0x0
++
++    const/16 v23, 0x0
++
++    const/16 v25, 0xc06
++
++    move-object/from16 v24, p2
++
++    invoke-static/range {v3 .. v27}, Landroidx/compose/material3/TextKt;->Text--4IGK_g(Ljava/lang/String;Landroidx/compose/ui/Modifier;JJLandroidx/compose/ui/text/font/FontStyle;Landroidx/compose/ui/text/font/FontWeight;Landroidx/compose/ui/text/font/FontFamily;JLandroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/text/style/TextAlign;JIZIILkotlin/jvm/functions/Function1;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;III)V
++
++    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->isTraceInProgress()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_3
++
++    invoke-static {}, Landroidx/compose/runtime/ComposerKt;->traceEventEnd()V
++
++    :cond_3
++    :goto_1
++    return-void
++.end method
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1.smali	1970-01-01 00:00:00.000000000 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1.smali	2026-11-29 12:40:56.389927998 +0000
+@@ -0,0 +1,104 @@
++.class final Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;
++.super Lkotlin/jvm/internal/Lambda;
++.source "ConfigScreen.kt"
++
++# interfaces
++.implements Lkotlin/jvm/functions/Function0;
++
++
++# annotations
++.annotation system Ldalvik/annotation/EnclosingMethod;
++    value = Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1;->invoke(Landroidx/compose/foundation/layout/ColumnScope;Landroidx/compose/runtime/Composer;I)V
++.end annotation
++
++.annotation system Ldalvik/annotation/InnerClass;
++    accessFlags = 0x18
++    name = null
++.end annotation
++
++.annotation system Ldalvik/annotation/Signature;
++    value = {
++        "Lkotlin/jvm/internal/Lambda;",
++        "Lkotlin/jvm/functions/Function0<",
++        "Lkotlin/Unit;",
++        ">;"
++    }
++.end annotation
++
++.annotation runtime Lkotlin/Metadata;
++    d1 = {
++        "\u0000\u0008\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n\u00a2\u0006\u0002\u0008\u0002"
++    }
++    d2 = {
++        "<anonymous>",
++        "",
++        "invoke"
++    }
++    k = 0x3
++    mv = {
++        0x1,
++        0x9,
++        0x0
++    }
++    xi = 0x30
++.end annotation
++
++
++# instance fields
++.field final synthetic $configTargetVehicle$delegate:Landroidx/compose/runtime/MutableState;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Landroidx/compose/runtime/MutableState<",
++            "Lcom/cgs/atvobserver/data/model/VehicleType;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++
++# direct methods
++.method constructor <init>(Landroidx/compose/runtime/MutableState;)V
++    .locals 1
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Landroidx/compose/runtime/MutableState<",
++            "Lcom/cgs/atvobserver/data/model/VehicleType;",
++            ">;)V"
++        }
++    .end annotation
++
++    iput-object p1, p0, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;->$configTargetVehicle$delegate:Landroidx/compose/runtime/MutableState;
++
++    const/4 v0, 0x0
++
++    invoke-direct {p0, v0}, Lkotlin/jvm/internal/Lambda;-><init>(I)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public bridge synthetic invoke()Ljava/lang/Object;
++    .locals 1
++
++    .line 97
++    invoke-virtual {p0}, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;->invoke()V
++
++    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
++
++    return-object v0
++.end method
++
++.method public final invoke()V
++    .locals 2
++
++    .line 97
++    iget-object v0, p0, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;->$configTargetVehicle$delegate:Landroidx/compose/runtime/MutableState;
++
++    sget-object v1, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-static {v0, v1}, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt;->access$ConfigScreen$lambda$3(Landroidx/compose/runtime/MutableState;Lcom/cgs/atvobserver/data/model/VehicleType;)V
++
++    return-void
++.end method
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali	2026-11-29 12:34:35.120929392 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali	2026-11-29 12:38:46.573928467 +0000
+@@ -1337,6 +1337,185 @@
+ 
+     invoke-static/range {v24 .. v36}, Landroidx/compose/material3/ButtonKt;->Button(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;Landroidx/compose/material3/ButtonColors;Landroidx/compose/material3/ButtonElevation;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+ 
++    .line 98
++    sget-object v24, Landroidx/compose/material3/ButtonDefaults;->INSTANCE:Landroidx/compose/material3/ButtonDefaults;
++
++    invoke-static {v5}, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt;->access$ConfigScreen$lambda$2(Landroidx/compose/runtime/MutableState;)Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    move-result-object v1
++
++    sget-object v4, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    if-ne v1, v4, :cond_50
++
++    invoke-static {}, Lcom/cgs/atvobserver/ui/theme/ColorKt;->getCgsYellow()J
++
++    move-result-wide v25
++
++    goto :goto_50
++
++    :cond_50
++    invoke-static {}, Lcom/cgs/atvobserver/ui/theme/ColorKt;->getCgsSurfaceVariant()J
++
++    move-result-wide v25
++
++    :goto_50
++    sget v1, Landroidx/compose/material3/ButtonDefaults;->$stable:I
++
++    shl-int/lit8 v34, v1, 0xc
++
++    const/16 v35, 0xe
++
++    const-wide/16 v27, 0x0
++
++    const-wide/16 v29, 0x0
++
++    const-wide/16 v31, 0x0
++
++    move-object/from16 v33, v0
++
++    invoke-virtual/range {v24 .. v35}, Landroidx/compose/material3/ButtonDefaults;->buttonColors-ro_MJ88(JJJJLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/ButtonColors;
++
++    move-result-object v28
++
++    .line 99
++    sget-object v1, Landroidx/compose/ui/Modifier;->Companion:Landroidx/compose/ui/Modifier$Companion;
++
++    move-object/from16 v30, v1
++
++    check-cast v30, Landroidx/compose/ui/Modifier;
++
++    const/16 v33, 0x2
++
++    const/16 v34, 0x0
++
++    const/high16 v31, 0x3f800000    # 1.0f
++
++    const/16 v32, 0x0
++
++    move-object/from16 v29, v23
++
++    invoke-static/range {v29 .. v34}, Landroidx/compose/foundation/layout/RowScope;->weight$default(Landroidx/compose/foundation/layout/RowScope;Landroidx/compose/ui/Modifier;FZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
++
++    move-result-object v25
++
++    const v1, 0x4d157c79
++
++    invoke-interface {v0, v1}, Landroidx/compose/runtime/Composer;->startReplaceableGroup(I)V
++
++    invoke-static {v0, v3}, Landroidx/compose/runtime/ComposerKt;->sourceInformation(Landroidx/compose/runtime/Composer;Ljava/lang/String;)V
++
++    .line 97
++    const/4 v1, 0x0
++
++    .local v1, "invalid$iv":Z
++    move-object v3, v0
++
++    .local v3, "$this$cache$iv":Landroidx/compose/runtime/Composer;
++    const/4 v4, 0x0
++
++    .line 357
++    .local v4, "$i$f$cache":I
++    invoke-interface {v3}, Landroidx/compose/runtime/Composer;->rememberedValue()Ljava/lang/Object;
++
++    move-result-object v6
++
++    .local v6, "it$iv":Ljava/lang/Object;
++    const/16 v18, 0x0
++
++    .line 358
++    .local v18, "$i$a$-let-ComposerKt$cache$1$iv":I
++    sget-object v24, Landroidx/compose/runtime/Composer;->Companion:Landroidx/compose/runtime/Composer$Companion;
++
++    move/from16 v26, v1
++
++    .end local v1    # "invalid$iv":Z
++    .local v26, "invalid$iv":Z
++    invoke-virtual/range {v24 .. v24}, Landroidx/compose/runtime/Composer$Companion;->getEmpty()Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-ne v6, v1, :cond_51
++
++    .line 359
++    const/4 v1, 0x0
++
++    .line 97
++    .local v1, "$i$a$-cache-ConfigScreenKt$ConfigScreen$1$2$1$1$5":I
++    move/from16 v24, v1
++
++    .end local v1    # "$i$a$-cache-ConfigScreenKt$ConfigScreen$1$2$1$1$5":I
++    .local v24, "$i$a$-cache-ConfigScreenKt$ConfigScreen$1$2$1$1$5":I
++    new-instance v1, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;
++
++    invoke-direct {v1, v5}, Lcom/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1$1$5$1;-><init>(Landroidx/compose/runtime/MutableState;)V
++
++    check-cast v1, Lkotlin/jvm/functions/Function0;
++
++    .line 359
++    .end local v24    # "$i$a$-cache-ConfigScreenKt$ConfigScreen$1$2$1$1$5":I
++    nop
++
++    .line 360
++    .local v1, "value$iv":Ljava/lang/Object;
++    invoke-interface {v3, v1}, Landroidx/compose/runtime/Composer;->updateRememberedValue(Ljava/lang/Object;)V
++
++    .line 361
++    nop
++
++    .end local v1    # "value$iv":Ljava/lang/Object;
++    goto :goto_51
++
++    .line 362
++    :cond_51
++    move-object v1, v6
++
++    .line 358
++    :goto_51
++    nop
++
++    .line 357
++    .end local v6    # "it$iv":Ljava/lang/Object;
++    .end local v18    # "$i$a$-let-ComposerKt$cache$1$iv":I
++    nop
++
++    .line 97
++    .end local v3    # "$this$cache$iv":Landroidx/compose/runtime/Composer;
++    .end local v4    # "$i$f$cache":I
++    .end local v26    # "invalid$iv":Z
++    move-object/from16 v24, v1
++
++    check-cast v24, Lkotlin/jvm/functions/Function0;
++
++    invoke-interface {v0}, Landroidx/compose/runtime/Composer;->endReplaceableGroup()V
++
++    .line 99
++    nop
++
++    .line 98
++    sget-object v33, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;->INSTANCE:Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++
++    .line 96
++    const/16 v26, 0x0
++
++    const/16 v27, 0x0
++
++    const/16 v29, 0x0
++
++    const/16 v30, 0x0
++
++    const/16 v31, 0x0
++
++    const/16 v32, 0x0
++
++    const v35, 0x30000006
++
++    const/16 v36, 0x1ec
++
++    move-object/from16 v34, v0
++
++    invoke-static/range {v24 .. v36}, Landroidx/compose/material3/ButtonKt;->Button(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;Landroidx/compose/material3/ButtonColors;Landroidx/compose/material3/ButtonElevation;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
++
+     .line 78
+     invoke-static {v0}, Landroidx/compose/runtime/ComposerKt;->sourceInformationMarkerEnd(Landroidx/compose/runtime/Composer;)V
+ 
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/TestTrackScreenKt$WhenMappings.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/TestTrackScreenKt$WhenMappings.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/TestTrackScreenKt$WhenMappings.smali	2026-11-29 12:34:35.083929392 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/TestTrackScreenKt$WhenMappings.smali	2026-11-29 12:38:46.564928467 +0000
+@@ -116,6 +116,16 @@
+     move-exception v1
+ 
+     :goto_3
++    const/4 v1, 0x3
++
++    sget-object v2, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-virtual {v2}, Lcom/cgs/atvobserver/data/model/VehicleType;->ordinal()I
++
++    move-result v2
++
++    aput v1, v0, v2
++
+     sput-object v0, Lcom/cgs/atvobserver/ui/screens/TestTrackScreenKt$WhenMappings;->$EnumSwitchMapping$0:[I
+ 
+     return-void
+diff -ruN -x build -x dist snap_step2/smali_classes13/com/cgs/atvobserver/domain/DevicePerformanceTier.smali patched/smali_classes13/com/cgs/atvobserver/domain/DevicePerformanceTier.smali
+--- snap_step2/smali_classes13/com/cgs/atvobserver/domain/DevicePerformanceTier.smali	2026-11-29 12:34:34.776929393 +0000
++++ patched/smali_classes13/com/cgs/atvobserver/domain/DevicePerformanceTier.smali	2026-11-29 12:38:46.558928467 +0000
+@@ -44,6 +44,8 @@
+ 
+ .field public static final enum FLAGSHIP_S22_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
++.field public static final enum FLAGSHIP_S24_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
+ .field public static final enum HIGH_PERFORMANCE_RAZR:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
+ .field public static final enum MID_TIER_A71_ROOTED:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+@@ -55,8 +57,7 @@
+ 
+ # direct methods
+ .method private static final synthetic $values()[Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+-    .locals 5
+-
++    .locals 6
+     sget-object v0, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->OPTIMIZED_LITE_J3:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
+     sget-object v1, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->MID_TIER_A71_ROOTED:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+@@ -67,7 +68,9 @@
+ 
+     sget-object v4, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->UNIVERSAL_AUTO_TIER:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
+-    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++    sget-object v5, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->FLAGSHIP_S24_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
++    filled-new-array {v0, v1, v2, v3, v4, v5}, [Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
+     move-result-object v0
+ 
+@@ -132,6 +135,17 @@
+ 
+     sput-object v0, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->UNIVERSAL_AUTO_TIER:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
++    .line 12
++    new-instance v0, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
++    const-string v1, "FLAGSHIP_S24_EXYNOS"
++
++    const/4 v2, 0x5
++
++    invoke-direct {v0, v1, v2}, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;-><init>(Ljava/lang/String;I)V
++
++    sput-object v0, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->FLAGSHIP_S24_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
+     invoke-static {}, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->$values()[Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+ 
+     move-result-object v0
+diff -ruN -x build -x dist snap_step2/smali_classes13/com/cgs/atvobserver/domain/DeviceProfiler.smali patched/smali_classes13/com/cgs/atvobserver/domain/DeviceProfiler.smali
+--- snap_step2/smali_classes13/com/cgs/atvobserver/domain/DeviceProfiler.smali	2026-11-29 12:34:34.812929393 +0000
++++ patched/smali_classes13/com/cgs/atvobserver/domain/DeviceProfiler.smali	2026-11-29 12:38:46.559928467 +0000
+@@ -247,10 +247,52 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_4
++    if-eqz v4, :cond_cfm
+ 
+     goto/16 :goto_0
+ 
++    .line 79
++    :cond_cfm
++    move-object v4, v0
++
++    check-cast v4, Ljava/lang/CharSequence;
++
++    const-string v5, "SM-S92"
++
++    check-cast v5, Ljava/lang/CharSequence;
++
++    invoke-static {v4, v5, v6}, Lkotlin/text/StringsKt;->contains(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Z)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_4
++
++    new-instance v4, Lcom/cgs/atvobserver/domain/DeviceProfileConfig;
++
++    sget-object v6, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->FLAGSHIP_S24_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
++    const/16 v7, 0x2000
++
++    const/4 v8, 0x1
++
++    const-string v9, "MAX_PRECISION_EXYNOS2400_VULKAN_FP32"
++
++    const/4 v10, 0x1
++
++    const-string v11, "Samsung Galaxy S24 (Exynos 2400 Flagship)"
++
++    const/4 v12, 0x0
++
++    const/16 v13, 0x40
++
++    const/4 v14, 0x0
++
++    move-object v5, v4
++
++    invoke-direct/range {v5 .. v14}, Lcom/cgs/atvobserver/domain/DeviceProfileConfig;-><init>(Lcom/cgs/atvobserver/domain/DevicePerformanceTier;IILjava/lang/String;ZLjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
++
++    goto/16 :goto_4
++
+     .line 92
+     :cond_4
+     nop
+diff -ruN -x build -x dist snap_step2/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator$WhenMappings.smali patched/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator$WhenMappings.smali
+--- snap_step2/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator$WhenMappings.smali	2026-11-29 12:34:34.888929393 +0000
++++ patched/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator$WhenMappings.smali	2026-11-29 12:38:46.560928467 +0000
+@@ -120,6 +120,16 @@
+     move-exception v5
+ 
+     :goto_3
++    const/4 v5, 0x5
++
++    sget-object v6, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-virtual {v6}, Lcom/cgs/atvobserver/data/model/VehicleType;->ordinal()I
++
++    move-result v6
++
++    aput v5, v0, v6
++
+     sput-object v0, Lcom/cgs/atvobserver/domain/FuelEstimator$WhenMappings;->$EnumSwitchMapping$0:[I
+ 
+     invoke-static {}, Lcom/cgs/atvobserver/ai/RoadSurfaceClass;->values()[Lcom/cgs/atvobserver/ai/RoadSurfaceClass;
+diff -ruN -x build -x dist snap_step2/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator.smali patched/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator.smali
+--- snap_step2/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator.smali	2026-11-29 12:34:34.851929393 +0000
++++ patched/smali_classes13/com/cgs/atvobserver/domain/FuelEstimator.smali	2026-11-29 12:38:46.560928467 +0000
+@@ -697,6 +697,11 @@
+     :pswitch_3
+     const-wide/high16 v0, 0x3ff8000000000000L    # 1.5
+ 
++    goto :goto_0
++
++    :pswitch_4
++    const-wide v0, 0x4018000000000000L    # 6.0
++
+     .line 22
+     :goto_0
+     return-wide v0
+@@ -707,6 +712,7 @@
+         :pswitch_2
+         :pswitch_1
+         :pswitch_0
++        :pswitch_4
+     .end packed-switch
+ .end method
+ 
+diff -ruN -x build -x dist snap_step2/smali_classes14/com/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings.smali patched/smali_classes14/com/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings.smali
+--- snap_step2/smali_classes14/com/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings.smali	2026-11-29 12:34:35.005929392 +0000
++++ patched/smali_classes14/com/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings.smali	2026-11-29 12:38:46.563928467 +0000
+@@ -118,6 +118,16 @@
+     move-exception v5
+ 
+     :goto_3
++    const/4 v4, 0x3
++
++    sget-object v5, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-virtual {v5}, Lcom/cgs/atvobserver/data/model/VehicleType;->ordinal()I
++
++    move-result v5
++
++    aput v4, v0, v5
++
+     sput-object v0, Lcom/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings;->$EnumSwitchMapping$0:[I
+ 
+     invoke-static {}, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->values()[Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
+@@ -215,6 +225,16 @@
+     move-exception v1
+ 
+     :goto_8
++    const/4 v1, 0x1
++
++    sget-object v2, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->FLAGSHIP_S24_EXYNOS:Lcom/cgs/atvobserver/domain/DevicePerformanceTier;
++
++    invoke-virtual {v2}, Lcom/cgs/atvobserver/domain/DevicePerformanceTier;->ordinal()I
++
++    move-result v2
++
++    aput v1, v0, v2
++
+     sput-object v0, Lcom/cgs/atvobserver/ai/ObserverAiEngine$WhenMappings;->$EnumSwitchMapping$1:[I
+ 
+     return-void
+diff -ruN -x build -x dist snap_step2/smali_classes14/com/cgs/atvobserver/audio/SoftwareRevLimiterWarning$WhenMappings.smali patched/smali_classes14/com/cgs/atvobserver/audio/SoftwareRevLimiterWarning$WhenMappings.smali
+--- snap_step2/smali_classes14/com/cgs/atvobserver/audio/SoftwareRevLimiterWarning$WhenMappings.smali	2026-11-29 12:34:35.043929392 +0000
++++ patched/smali_classes14/com/cgs/atvobserver/audio/SoftwareRevLimiterWarning$WhenMappings.smali	2026-11-29 12:38:46.564928467 +0000
+@@ -116,6 +116,16 @@
+     move-exception v1
+ 
+     :goto_3
++    const/4 v1, 0x2
++
++    sget-object v2, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-virtual {v2}, Lcom/cgs/atvobserver/data/model/VehicleType;->ordinal()I
++
++    move-result v2
++
++    aput v1, v0, v2
++
+     sput-object v0, Lcom/cgs/atvobserver/audio/SoftwareRevLimiterWarning$WhenMappings;->$EnumSwitchMapping$0:[I
+ 
+     return-void
+diff -ruN -x build -x dist snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager$WhenMappings.smali patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager$WhenMappings.smali
+--- snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager$WhenMappings.smali	2026-11-29 12:34:34.966929392 +0000
++++ patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager$WhenMappings.smali	2026-11-29 12:38:46.561928467 +0000
+@@ -97,6 +97,25 @@
+     move-exception v1
+ 
+     :goto_2
++    :try_start_3
++    sget-object v1, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    invoke-virtual {v1}, Lcom/cgs/atvobserver/data/model/VehicleType;->ordinal()I
++
++    move-result v1
++
++    const/4 v2, 0x4
++
++    aput v2, v0, v1
++    :try_end_3
++    .catch Ljava/lang/NoSuchFieldError; {:try_start_3 .. :try_end_3} :catch_3
++
++    goto :goto_3
++
++    :catch_3
++    move-exception v1
++
++    :goto_3
+     sput-object v0, Lcom/cgs/atvobserver/data/config/AppConfigManager$WhenMappings;->$EnumSwitchMapping$0:[I
+ 
+     return-void
+diff -ruN -x build -x dist snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali
+--- snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali	2026-11-29 12:34:34.928929393 +0000
++++ patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali	2026-11-29 12:38:46.571928467 +0000
+@@ -237,6 +237,24 @@
+ 
+     goto :goto_3
+ 
++    :sswitch_3
++    const-string v2, "CFMOTO_500A"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_cfm
++
++    goto :goto_1
++
++    :cond_cfm
++    sget-object v2, Lcom/cgs/atvobserver/data/model/VehicleType;->CFMOTO_500A:Lcom/cgs/atvobserver/data/model/VehicleType;
++
++    move-object v4, v2
++
++    goto :goto_3
++
+     .line 51
+     :goto_2
+     sget-object v2, Lcom/cgs/atvobserver/data/model/VehicleType;->ATV:Lcom/cgs/atvobserver/data/model/VehicleType;
+@@ -321,6 +339,16 @@
+     :pswitch_1
+     nop
+ 
++    :pswitch_cfm_tank3
++    const-wide/high16 v8, 0x4000000000000000L    # 2.0
++
++    goto :goto_5
++
++    :pswitch_cfm_tank4
++    const-wide v8, 0x4033000000000000L    # 19.0
++
++    goto :goto_5
++
+     .line 58
+     :goto_5
+     move-wide v7, v8
+@@ -358,6 +386,11 @@
+     :pswitch_4
+     const-wide v9, 0x405b800000000000L    # 110.0
+ 
++    :pswitch_cfm_temp4
++    const-wide v9, 0x405a400000000000L    # 105.0
++
++    goto :goto_6
++
+     .line 63
+     :goto_6
+     nop
+@@ -389,6 +422,16 @@
+     :pswitch_6
+     const-string v11, "Fulbat 8.4Ah AGM"
+ 
++    goto :goto_7
++
++    :pswitch_cfm_batt3
++    const-string v11, "Elektra EB10L-BP (11Ah)"
++
++    goto :goto_7
++
++    :pswitch_cfm_batt4
++    const-string v11, "YTX20L-BS (12V 18Ah)"
++
+     .line 69
+     :goto_7
+     nop
+@@ -644,6 +687,7 @@
+     :sswitch_data_0
+     .sparse-switch
+         -0x72bcd95d -> :sswitch_2
++        0x52afc84b -> :sswitch_3
+         0x76049010 -> :sswitch_1
+         0x77be0608 -> :sswitch_0
+     .end sparse-switch
+@@ -652,6 +696,8 @@
+     .packed-switch 0x1
+         :pswitch_1
+         :pswitch_0
++        :pswitch_cfm_tank3
++        :pswitch_cfm_tank4
+     .end packed-switch
+ 
+     :pswitch_data_1
+@@ -659,12 +705,15 @@
+         :pswitch_4
+         :pswitch_3
+         :pswitch_2
++        :pswitch_cfm_temp4
+     .end packed-switch
+ 
+     :pswitch_data_2
+     .packed-switch 0x1
+         :pswitch_6
+         :pswitch_5
++        :pswitch_cfm_batt3
++        :pswitch_cfm_batt4
+     .end packed-switch
+ .end method
+ 

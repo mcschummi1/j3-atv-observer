@@ -21,7 +21,7 @@ different application id, so it cannot collide with any copy of `com.cgs.atvobse
 | custom permission / provider authority | `com.cgs.atvobserver.*` | `com.cgs.atvobserver.diag.*` |
 | in-app updater | active | **disabled** (cannot cross-update, ignores normal releases) |
 | signing key, minSdk, versionCode scheme | universal key, 28, `100 + run` | identical |
-| release | `v1.1.7-Mk1-pocketfix-ci.<run>` | `v1.1.7-Mk1-pocketfix-ci.<run>-diag`, title starts with **DIAG** |
+| release | `v1.2.0-Mk1-multidevice-ci.<run>` | `v1.2.0-Mk1-multidevice-ci.<run>-diag`, title starts with **DIAG** |
 
 Classes are not renamed (they stay `com.cgs.atvobserver.*`); only identifiers derived from the package are.
 Data, ride journals and settings of the DIAG build live in its own app directories

@@ -22,6 +22,19 @@ Android 11+ the microphone is silenced as soon as the screen turns off; the 65 d
 turns silence into "engine off / RPM 0", and the ride itself was only written to the database when
 "End Ride" was tapped in a still-alive Activity.
 
+## New vehicle + native device support (v1.2.0)
+* **CFMoto CF500-A Forest (2010)** joins ATV / Motocross / Daelim / App-Test as a 5th vehicle
+  (Config screen gets a 5th yellow button). Default profile from the real bike: 19.0 L tank,
+  105 °C critical coolant temp, `YTX20L-BS (12V 18Ah)` battery, 6.0 L/100 km fuel baseline,
+  7500/8500 rpm rev-limit warning band, 4 gears / centrifugal clutch in the AI engine and
+  Test-Track specs.
+* **Galaxy S24 (Exynos 2400)** is now detected natively (models `SM-S92x`) as a flagship tier
+  alongside the existing S22 profile (large 8192-sample audio buffer, max-precision Vulkan path).
+* All other devices keep working through the existing profiles (J3, A71 rooted, S22, Razr 40) and
+  the RAM/core-based **universal auto-tier** fallback (phones and tablets without a dedicated
+  profile): [`docs/DEVICES.md`](docs/DEVICES.md).
+* `RideRecord.VEHICLES` (journal/DB vehicle normalisation) includes `CFMOTO_500A`.
+
 ## Building
 ```bash
 ./scripts/build.sh                      # throw-away key, output in ./out
@@ -34,7 +47,7 @@ Signature scheme: the output carries a **v2 and a v3 signature block**. `apksign
 defaults to the manifest's minSdk 28) reports "v2 = false, v3 = true" because on API 28+ it verifies only
 v3; with `--min-sdk-version 24 --max-sdk-version 27` it verifies v2. `apksigner` is invoked with
 `--min-sdk-version 28`, so there is no v1 (JAR) signature. Every target device (Galaxy J3 Android 9 = API 28,
-A71, S22, Razr 40) is API 28+, and `minSdk 28` excludes older ones anyway.
+A71, S22, S24, Razr 40) is API 28+, and `minSdk 28` excludes older ones anyway.
 Tools (apktool 2.12.0, build-tools 34, android-34 android.jar, baksmali 3.0.3) are downloaded to
 `.tools/` on first run.
 
@@ -59,7 +72,8 @@ path and crash recovery of orphan journals - previously hard-coded `vehicleType=
   `scripts/build.sh` step 0 runs both host tests.
 
 ## Device compatibility (step 3)
-Runtime capability detection for Galaxy J3 (Android 9) / A71 (rooted) / S22 / Razr 40 (Android 16),
+Runtime capability detection for Galaxy J3 (Android 9) / A71 (rooted) / S22 / S24 Exynos /
+Razr 40 (Android 16) plus the universal auto-tier for everything else (e.g. tablets),
 OEM battery-manager steps and the `capabilities.json` report: [`docs/DEVICES.md`](docs/DEVICES.md).
 
 ## Sensors + filtering (step 4)
@@ -71,7 +85,7 @@ Details, test output and what a real TFLite implementation would need: [`docs/AI
 [`.github/workflows/prerelease.yml`](.github/workflows/prerelease.yml) – trigger only via
 **Actions → "Pre-release APK (manual)" → Run workflow** (`workflow_dispatch`). It checks out the
 repo, runs `scripts/build.sh` (tests → decode → patch → helpers → build → zipalign → sign), signs
-with the universal key from secrets, and publishes a GitHub **pre-release** `v1.1.7-Mk1-pocketfix-ci.<run>`
+with the universal key from secrets, and publishes a GitHub **pre-release** `v1.2.0-Mk1-multidevice-ci.<run>`
 with the APK and its SHA-256. `versionCode = 100 + run number` (the owner-pinned `v1.1.7` release has
 versionCode 17), so every workflow build is newer than the previous one; the release notes carry a
 machine-readable `J3ATV-VersionCode: <n>` line that the in-app updater reads.

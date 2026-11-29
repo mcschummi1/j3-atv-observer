@@ -75,7 +75,7 @@ ride database (export CSV first), and to install the new APK again from the rele
 variant is in `docs/INSTALL_TROUBLESHOOTING.md`.
 
 ## CI
-`prerelease.yml` now uses `versionCode = 100 + run number` and tag `v1.1.7-Mk1-pocketfix-ci.<run>` (the
+`prerelease.yml` now uses `versionCode = 100 + run number` and tag `v1.2.0-Mk1-multidevice-ci.<run>` (before v1.2.0 it was `v1.1.7-Mk1-pocketfix-ci.<run>`) (the
 owner-pinned `v1.1.7` / 17 release is untouched), writes the `J3ATV-VersionCode:` marker into the release
 body, refuses to publish if the APK's `versionCode` differs from it, and `scripts/build.sh` writes the
 `.sha256` with the bare file name. The universal signing key setup is unchanged (GitHub secrets only).
