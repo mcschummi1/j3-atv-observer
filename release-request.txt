@@ -1,6 +1,1 @@
-# Touching this file in a commit/merge to main triggers the pre-release workflow
-# (normal build, signed with the universal key from secrets, tag
-# v1.2.0-Mk1-multidevice-ci.<run>). Update the line below with each version you
-# want to ship. Ordinary pushes to main never trigger a release.
-
-release: v1.2.0-Mk1-multidevice (build 2)
+release: v1.2.0-Mk1-multidevice (build 3) — config crash fix (ComposableLambda wrapper for CFMOTO button) + DAELIM default tank/temp corrections

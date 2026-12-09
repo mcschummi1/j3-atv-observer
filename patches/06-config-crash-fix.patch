@@ -1,0 +1,76 @@
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt.smali	2026-12-01 00:00:00.000000000 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt.smali	2026-12-01 00:00:00.000000000 +0000
+@@ -134,6 +134,19 @@
+     .end annotation
+ .end field
+ 
++.field public static lambda-15:Lkotlin/jvm/functions/Function3;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Lkotlin/jvm/functions/Function3<",
++            "Landroidx/compose/foundation/layout/RowScope;",
++            "Landroidx/compose/runtime/Composer;",
++            "Ljava/lang/Integer;",
++            "Lkotlin/Unit;",
++            ">;"
++        }
++    .end annotation
++.end field
++
+ .field public static lambda-5:Lkotlin/jvm/functions/Function2;
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+@@ -389,6 +402,19 @@
+ 
+     sput-object v0, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt;->lambda-14:Lkotlin/jvm/functions/Function3;
+ 
++    .line 280
++    const v0, 0x4d157c7a
++
++    sget-object v1, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;->INSTANCE:Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++
++    invoke-static {v0, v2, v1}, Landroidx/compose/runtime/internal/ComposableLambdaKt;->composableLambdaInstance(IZLjava/lang/Object;)Landroidx/compose/runtime/internal/ComposableLambda;
++
++    move-result-object v0
++
++    check-cast v0, Lkotlin/jvm/functions/Function3;
++
++    sput-object v0, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt;->lambda-15:Lkotlin/jvm/functions/Function3;
++
+     return-void
+ .end method
+ 
+diff -ruN -x build -x dist snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali
+--- snap_step2/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali	2026-12-01 00:00:00.000000000 +0000
++++ patched/smali_classes11/com/cgs/atvobserver/ui/screens/ConfigScreenKt$ConfigScreen$1$2$1.smali	2026-12-01 00:00:00.000000000 +0000
+@@ -1493,7 +1493,7 @@
+     nop
+ 
+     .line 98
+-    sget-object v33, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;->INSTANCE:Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt$lambda-15$1;
++    sget-object v33, Lcom/cgs/atvobserver/ui/screens/ComposableSingletons$ConfigScreenKt;->lambda-15:Lkotlin/jvm/functions/Function3;
+ 
+     .line 96
+     const/16 v26, 0x0
+diff -ruN -x build -x dist snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali
+--- snap_step2/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali	2026-12-01 00:00:00.000000000 +0000
++++ patched/smali_classes5/com/cgs/atvobserver/data/config/AppConfigManager.smali	2026-12-01 00:00:00.000000000 +0000
+@@ -339,6 +339,8 @@
+     :pswitch_1
+     nop
+ 
++    goto :goto_5
++
+     :pswitch_cfm_tank3
+     const-wide/high16 v8, 0x4000000000000000L    # 2.0
+ 
+@@ -385,6 +387,8 @@
+     .line 66
+     :pswitch_4
+     const-wide v9, 0x405b800000000000L    # 110.0
++
++    goto :goto_6
+ 
+     :pswitch_cfm_temp4
+     const-wide v9, 0x405a400000000000L    # 105.0
